@@ -5,6 +5,7 @@ import crypto from "node:crypto";
 import { headers } from "next/headers";
 import { cache } from "react";
 import { q, q1 } from "./db";
+import { hostDaRequisicao, hostPermitido } from "./hosts";
 
 export type Usuario = { id: number; email: string; nome: string; papel: "admin" | "equipe" };
 
@@ -65,6 +66,7 @@ async function garantirUsuario(email: string): Promise<Usuario> {
 export const usuarioAtual = cache(async (): Promise<Usuario> => {
   const dominio = process.env.CF_ACCESS_TEAM_DOMAIN;
   const h = await headers();
+  if (!hostPermitido(hostDaRequisicao(h))) throw new Error("Acesso negado: use o endereço da ferramenta protegido pelo login.");
   if (dominio) {
     const aud = process.env.CF_ACCESS_AUD ?? "";
     const token = h.get("cf-access-jwt-assertion");
