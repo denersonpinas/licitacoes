@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+*.log
+.data/
+next-env.d.ts
+*.tsbuildinfo
+backups/
+.claude/settings.local.json
+
+# Outro app, com repositório próprio
+achei-leilao/
+.vercel

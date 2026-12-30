@@ -1,0 +1,39 @@
+/* Complementos da aplicação sobre o design system (ds.css). Usam só os tokens do design system. */
+html,body{min-height:100%}
+.app{min-height:100vh}
+.rl a.btn{text-decoration:none;color:var(--ink)}
+.rl a.btn.primary{color:var(--on-primary)}
+.rl a.kpi{display:block;text-decoration:none}
+.rl a.link-ink{color:var(--ink);text-decoration:none}
+.rl a.link-ink:hover{text-decoration:underline}
+.brand{color:var(--ink);text-decoration:none}
+.nav a{color:var(--ink-muted);font:500 13px var(--font-sans);padding:6px 8px;border-radius:var(--radius-md);text-decoration:none;white-space:nowrap}
+.nav a[aria-current=page]{background:var(--primary-soft);color:var(--ink)}
+.nav a:hover{background:var(--surface-2)}
+.top form{display:flex}
+.usuario{font-size:12px;color:var(--ink-muted);white-space:nowrap}
+
+.pager{display:flex;gap:var(--space-2);align-items:center;justify-content:space-between;flex-wrap:wrap}
+.vazio{padding:var(--space-6);color:var(--ink-muted)}
+.vazio b{color:var(--ink)}
+.erro{padding:var(--space-2) var(--space-3);border-radius:var(--radius-md);background:var(--urgent-soft);color:var(--urgent);font-size:13px}
+.filters .acoes{display:flex;gap:var(--space-2);flex-wrap:wrap}
+.inline-form{display:flex;gap:var(--space-2);align-items:center;flex-wrap:wrap}
+.fit{width:auto}
+.w-100{width:100%}
+.lista-simples{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--space-2)}
+.timeline.t3{grid-template-columns:repeat(3,1fr)}
+.tag.urgent{background:var(--urgent-soft);border-color:transparent;color:var(--urgent)}
+.stack{display:flex;flex-direction:column;gap:var(--space-1)}
+.grid-params{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+details.salvar summary{list-style:none;cursor:pointer}
+details.salvar summary::-webkit-details-marker{display:none}
+details.salvar[open]{flex-basis:100%}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+.scroll-y{max-height:520px;overflow-y:auto}
+.bars>div>span{display:block}
+@media (max-width:900px){
+  .split,.main-side,.two{grid-template-columns:minmax(0,1fr)}
+  .board{grid-template-columns:repeat(5,minmax(220px,1fr));overflow-x:auto}
+  .top{flex-wrap:wrap}
+}

@@ -1,0 +1,23 @@
+<!-- @dsCard height=288 -->
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><style>
+body{margin:0;background:var(--bg);width:960px;height:288px;overflow:hidden;position:relative}
+svg{position:absolute;left:480px;top:0}
+.t{position:absolute;left:32px;bottom:32px;width:420px;color:var(--ink);font-family:var(--font-sans)}
+.t h1{margin:0 0 12px;font-size:64px;line-height:.95;font-weight:600}
+.t p{margin:0;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.a{fill:var(--scale-4)}.b{fill:var(--scale-3)}.c{fill:var(--scale-2)}.d{fill:var(--scale-1)}.u{fill:var(--urgent)}.w{fill:var(--warn)}
+.ring{fill:none;stroke:var(--ink);stroke-width:1.5}
+rect{rx:var(--radius-lg)}
+</style></head><body>
+<!-- blocos: scale-4, scale-3, scale-2, scale-1, urgent, warn · arranjo: grade colada, sangrando à direita
+     padrão: anéis concêntricos (o raio a partir da origem é a regra do produto)
+     escalas: space-2 de vão, radius-lg -->
+<svg width="480" height="288" viewBox="0 0 480 288" aria-hidden="true">
+<rect class="a" x="0" y="0" width="232" height="288"/><rect class="b" x="240" y="0" width="240" height="140"/>
+<rect class="c" x="240" y="148" width="112" height="140"/><rect class="d" x="360" y="148" width="120" height="92"/>
+<rect class="u" x="360" y="248" width="56" height="40"/><rect class="w" x="424" y="248" width="56" height="40"/>
+<circle class="ring" cx="236" cy="144" r="48"/><circle class="ring" cx="236" cy="144" r="96"/><circle class="ring" cx="236" cy="144" r="136"/>
+<circle class="d" cx="236" cy="144" r="10"/>
+</svg>
+<div class="t"><h1>Radar de<br>Licitações SP</h1><p>Vale a pena participar desta?</p></div>
+</body></html>

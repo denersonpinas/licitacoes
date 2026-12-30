@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["gru1"],
+  "schedules": {
+    "coletor": { "schedule": "*/15 * * * *", "path": "/api/coletor", "requestMethod": "GET" },
+    "alertas-diarios": { "schedule": "0 10 * * 1-5", "path": "/api/coletor?job=alertas_diarios", "requestMethod": "GET" },
+    "teste-contrato": { "schedule": "0 8 * * *", "path": "/api/coletor?job=teste_contrato", "requestMethod": "GET" },
+    "municipios-sync": { "schedule": "0 5 1 * *", "path": "/api/coletor?job=municipios_sync", "requestMethod": "GET" }
+  }
+}
