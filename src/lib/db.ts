@@ -9,9 +9,14 @@ declare global {
   var __radarPool: pg.Pool | undefined;
 }
 
+/** URL do banco. Na Vercel o banco do Radar foi conectado com o prefixo LICITACAO_STORAGE_, que tem prioridade sobre DATABASE_URL. */
+export function urlDoBanco(): string | undefined {
+  return process.env.LICITACAO_STORAGE_DATABASE_URL || process.env.DATABASE_URL;
+}
+
 export function pool(): pg.Pool {
   if (!globalThis.__radarPool) {
-    const url = process.env.DATABASE_URL;
+    const url = urlDoBanco();
     if (!url) throw new Error("DATABASE_URL não definida. Copie .env.example para .env.");
     globalThis.__radarPool = new pg.Pool({ connectionString: url, max: Number(process.env.DB_POOL_MAX ?? 10) });
   }

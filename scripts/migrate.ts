@@ -2,7 +2,7 @@
 import "dotenv/config";
 import fs from "node:fs";
 import path from "node:path";
-import { pool } from "../src/lib/db";
+import { pool, urlDoBanco } from "../src/lib/db";
 
 export async function migrate(): Promise<string[]> {
   const p = pool();
@@ -32,7 +32,7 @@ export async function migrate(): Promise<string[]> {
 }
 
 const direto = process.argv[1] && path.resolve(process.argv[1]).includes("migrate");
-if (direto && !process.env.DATABASE_URL && process.argv.includes("--se-configurado")) {
+if (direto && !urlDoBanco() && process.argv.includes("--se-configurado")) {
   // Build na Vercel antes de o banco ser conectado: segue sem migrar.
   console.log("DATABASE_URL não definida: migrações puladas.");
 } else if (direto) {
